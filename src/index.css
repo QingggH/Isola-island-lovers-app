@@ -1,0 +1,138 @@
+/* ===== Islander Design System =====
+   高级 + 灵动 + 岛屿。度假酒店品牌站质感，而非 OTA 平台。 */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* 颜色：克制，不彩虹 */
+  --bg: #f7f4ef; /* 近白暖白 */
+  --bg-deep: #efeae1;
+  --ink: #1a1a1a; /* 墨黑偏暖 */
+  --ink-soft: #5c574f;
+  --ink-faint: #9a9389;
+
+  --ocean-1: #0e7c7b;
+  --ocean-2: #38b6a6;
+  --ocean-3: #bfe3dd;
+
+  /* 暖色点缀：仅用于当季高亮 / CTA */
+  --coral: #e8a87c;
+  --sand-gold: #d9b26f;
+  --sunset: #e98a6b;
+
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --shadow-soft: 0 20px 60px -20px rgba(26, 26, 26, 0.25);
+  --shadow-card: 0 12px 40px -16px rgba(26, 26, 26, 0.22);
+
+  --radius: 22px;
+  --radius-sm: 14px;
+
+  --serif: 'Playfair Display', 'Songti SC', serif;
+  --sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* ease-out, 宁慢勿快 */
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* 地球占满，子页面内部滚动 */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 26, 26, 0.15);
+  border-radius: 8px;
+}
+
+/* 液态玻璃面板基类：半透明 + 模糊 + 顶部高光 + 柔和投影 */
+.glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.66),
+    rgba(255, 255, 255, 0.4)
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 背景极光：两团缓慢游移的柔光，提供"海岛风 + 灵动"的底色 */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora::before {
+  background: radial-gradient(circle, rgba(56, 182, 166, 0.45), transparent 70%);
+  top: -15vw;
+  left: -10vw;
+  animation: aurora-a 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  background: radial-gradient(circle, rgba(233, 138, 107, 0.4), transparent 70%);
+  bottom: -20vw;
+  right: -12vw;
+  animation: aurora-b 26s ease-in-out infinite alternate;
+}
+@keyframes aurora-a {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(12vw, 10vh) scale(1.15); }
+}
+@keyframes aurora-b {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-10vw, -8vh) scale(1.2); }
+}
